@@ -1,0 +1,96 @@
+Project Structure - Automated ETL Pipeline (Airflow + EMR + S3 + PySpark)
+═══════════════════════════════════════════════════════════════════════
+
+Project/
+│
+├── 📋 Documentation Files
+│   ├── README.md                  ✅ Comprehensive guide
+│   ├── SETUP.md                   ✅ Installation instructions
+│   ├── ARCHITECTURE.md            ✅ System design & patterns
+│   ├── PROJECT_SUMMARY.md         ✅ Features & overview
+│   ├── QUICK_REFERENCE.md         ✅ Cheat sheet
+│   └── TREE.txt                   ✅ This file
+│
+├── 🔐 Configuration Files
+│   ├── .env.example               ✅ Template for AWS credentials
+│   ├── .gitignore                 ✅ Git ignore rules
+│   ├── requirements.txt           ✅ Python dependencies (Airflow 2.8.1, Spark 3.5.0, etc.)
+│   └── Makefile                   ✅ Convenient commands
+│
+├── 🔧 Airflow Directory (Orchestration)
+│   └── airflow/
+│       ├── dags/
+│       │   ├── __init__.py
+│       │   └── etl_pipeline_dag.py        ✅ Main ETL DAG definition
+│       │
+│       ├── config/
+│       │   ├── __init__.py
+│       │   └── config.py                  ✅ Airflow configuration
+│       │
+│       └── plugins/
+│           └── __init__.py
+│
+├── 🔥 PySpark Directory (Data Processing)
+│   └── pyspark/
+│       ├── __init__.py
+│       ├── spark_base.py                  ✅ Base class for Spark jobs
+│       ├── utils.py                       ✅ Utilities (validation, transform, metrics)
+│       │
+│       └── jobs/
+│           ├── __init__.py
+│           ├── etl_ingest_job.py          ✅ Data ingestion & transformation
+│           └── data_quality_job.py        ✅ Data quality validation
+│
+├── ☁️  AWS Integration Directory
+│   └── aws/
+│       ├── __init__.py
+│       │
+│       ├── s3/
+│       │   ├── __init__.py
+│       │   └── s3_manager.py              ✅ S3 file operations
+│       │
+│       └── emr/
+│           ├── __init__.py
+│           └── emr_manager.py             ✅ EMR cluster management
+│
+├── 🐳 Docker Directory (Containerization)
+│   └── docker/
+│       ├── Dockerfile                     ✅ Airflow Docker image (Python 3.11)
+│       └── docker-compose.yml             ✅ Multi-container setup (Postgres, Redis, Airflow)
+│
+├── ⚙️  Config Directory (Settings)
+│   └── config/
+│       ├── __init__.py
+│       ├── config_loader.py               ✅ JSON configuration loader
+│       └── aws_config.json                ✅ AWS & EMR settings
+│
+└── 🛠️  Scripts Directory (Utilities)
+    └── scripts/
+        ├── start.sh                       ✅ Start all services
+        ├── stop.sh                        ✅ Stop all services
+        ├── init_airflow.sh                ✅ Initialize Airflow database
+        ├── deploy_spark_jobs.sh           ✅ Deploy jobs to S3
+        ├── logs.sh                        ✅ View service logs
+        ├── test_local_spark.py            ✅ Test Spark locally
+        ├── test_s3_operations.py          ✅ Test S3 connectivity
+        └── test_emr_operations.py         ✅ Test EMR operations
+
+═══════════════════════════════════════════════════════════════════════
+
+Key Features:
+✅ Latest Versions: Airflow 2.8.1, Spark 3.5.0, EMR 7.1.0, Python 3.11
+✅ Production-Ready: Enterprise best practices & patterns
+✅ Fully Containerized: Docker & Docker Compose setup
+✅ AWS-Native: S3 integration, EMR clusters, IAM roles
+✅ Extensible: Easy to add new Spark jobs
+✅ Monitored: Airflow UI, CloudWatch integration, logging
+✅ Scalable: Horizontal & vertical scaling ready
+✅ Documented: Comprehensive guides and examples
+
+Quick Start:
+1. cp .env.example .env        (Configure AWS credentials)
+2. make up                     (Start all services)
+3. make deploy                 (Deploy Spark jobs)
+4. Access: http://localhost:8080 (Airflow UI)
+
+═══════════════════════════════════════════════════════════════════════
